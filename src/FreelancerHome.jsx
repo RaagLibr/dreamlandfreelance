@@ -141,47 +141,34 @@ const TESTIMONIALS = [
   },
 ];
 
-const STATIC_PACKAGES = [
-  { key: "basic", name: "Basic", price: "₹2,999/-", color: "#0284c7", desc: "Simple 5-page static presence" },
-  { key: "business", name: "Business", price: "₹5,999/-", color: "#16a34a", desc: "Growing small business site" },
-  { key: "professional", name: "Professional", price: "₹11,999/-", color: "#dc2626", desc: "Full corporate static website", popular: true },
-  { key: "creative", name: "Creative", price: "₹21,999/-", color: "#d97706", desc: "Custom animated brand experience" },
-  { key: "extraCreative", name: "Extra Creative", price: "₹39,999/-", color: "#c026d3", desc: "Flagship interactive static build" },
-];
-
-const STATIC_FEATURES = [
-  { label: "Design Quality", values: ["Basic", "Business", "Professional", "Creative", "Extra Creative (Highly Animated)"] },
-  { label: "Home Page", values: [true, true, true, true, true] },
-  { label: "Number of Pages", values: ["Up to 5", "Up to 8", "Up to 12", "Up to 15", "20+ / Custom"] },
-  { label: "Navigation System", values: [true, true, true, true, "Mega Menu"] },
-  { label: "Domain (Free for 1 year)", values: [false, ".in", ".com / .net / .in", ".com / .net / .in", ".com / .net / .in"] },
-  { label: "Web Hosting Space (Free for 1 year)", values: ["300 MB", "500 MB", "1 GB", "2 GB", "Unlimited CDN"] },
-  { label: "Business Email IDs (Free for 1 year)", values: ["1", "2", "3", "5", "7"] },
-  { label: "Inquiry / Contact Page", values: [true, true, true, true, true] },
-  { label: "Clean Static HTML / React Code", values: [true, true, true, true, true] },
-  { label: "Image Gallery / Showcase", values: [true, true, "Lightbox Zoom", "Lightbox Zoom", "Interactive Gallery"] },
-  { label: "Hero Banner / Sliders", values: ["1 Static", "2 Sliders", "3 Sliders", "Custom Animated", "Unlimited"] },
-  { label: "Parallax & Scroll Animations", values: [false, "Basic", "Smooth Scroll", "Advanced", "Custom Motion"] },
-  { label: "Mobile & Tablet Friendly Design", values: [true, true, true, true, true] },
-  { label: "Fast Static Speed Optimization", values: [true, true, true, true, "95+ Lighthouse"] },
-  { label: "Search Engine Friendly (Meta SEO)", values: [true, true, true, true, true] },
-  { label: "On-Page SEO & Sitemap Setup", values: [false, false, true, true, true] },
-  { label: "Forms (Contact / Quote)", values: ["1", "1", "2", "3", "Multiple"] },
-  { label: "Social Media Link Integration", values: [false, true, true, true, true] },
-  { label: "Google Map Integration", values: [false, true, true, true, true] },
-  { label: "WhatsApp Chat Integration", values: [false, false, true, true, true] },
-  { label: "Live Chat Integration", values: [false, false, false, false, true] },
-  { label: "Free SSL Certificate (HTTPS)", values: [true, true, true, true, true] },
-  { label: "Revision Rounds", values: ["1", "2", "3", "4", "Unlimited"] },
-  { label: "Estimated Delivery", values: ["4–5 Days", "7 Days", "10 Days", "14 Days", "21 Days"] },
-  { label: "Extra Static Pages", values: ["₹400 / page", "₹400 / page", "₹400 / page", "₹400 / page", "Custom"] },
-];
-
-const STATIC_TERMS = [
-  "50% advance payment is required to start the project; remaining 50% upon completion prior to final deployment.",
-  "Free domain (where included) and static web hosting / business email are covered for the first 1 year; standard renewal rates apply from year 2.",
-  "Static websites include pre-built HTML/CSS/React pages without a backend database or admin dashboard.",
-  "Client provides text content, logo, and brand imagery (or stock photography can be sourced upon request).",
+const PRICING = [
+  {
+    name: "Starter",
+    price: "₹25,000",
+    period: "one-time",
+    desc: "Perfect for landing pages and small business sites.",
+    features: ["Up to 5 pages", "Mobile responsive", "Contact form", "Basic SEO setup", "1 revision round", "7-day delivery"],
+    cta: "Get Started",
+    highlight: false,
+  },
+  {
+    name: "Growth",
+    price: "₹65,000",
+    period: "one-time",
+    desc: "Ideal for growing businesses that need more.",
+    features: ["Up to 15 pages", "CMS integration", "Performance optimisation", "Advanced SEO", "3 revision rounds", "14-day delivery", "30-day support"],
+    cta: "Most Popular",
+    highlight: true,
+  },
+  {
+    name: "Custom",
+    price: "Let's talk",
+    period: "",
+    desc: "Full-stack apps, SaaS platforms, and complex builds.",
+    features: ["Unlimited pages", "Custom backend & API", "Auth & payments", "Dedicated project manager", "Ongoing retainer option", "Priority support"],
+    cta: "Book a Call",
+    highlight: false,
+  },
 ];
 
 const FAQS = [
@@ -200,15 +187,6 @@ export default function FreelancerHome() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [visible, setVisible] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
-  const [activePackageIdx, setActivePackageIdx] = useState(2);
-  const [selectedPlan, setSelectedPlan] = useState(null);
-  const [showTerms, setShowTerms] = useState(false);
-
-  const renderFeatureCell = (val) => {
-    if (val === true) return <span style={{ color: "#22c55e", fontSize: 15, fontWeight: 600 }} aria-label="Included">✔</span>;
-    if (val === false) return <span style={{ color: "#555", fontSize: 14 }} aria-label="Not included">—</span>;
-    return <span>{val}</span>;
-  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -218,7 +196,7 @@ export default function FreelancerHome() {
   }, []);
 
   return (
-    <div style={{ fontFamily: "'DM Sans', 'Helvetica Neue', sans-serif", background: "#0a0a0a", color: "#f0ece4", minHeight: "100vh", overflowX: "clip" }}>
+    <div style={{ fontFamily: "'DM Sans', 'Helvetica Neue', sans-serif", background: "#0a0a0a", color: "#f0ece4", minHeight: "100vh", overflowX: "hidden" }}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=Playfair+Display:ital@1&display=swap');
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -245,17 +223,10 @@ export default function FreelancerHome() {
 
         .process-card { border-left: 1px solid #1e1e1e; padding: 0 0 0 28px; transition: border-color 0.2s; }
         .process-card:hover { border-color: #22d3ee; }
-        .pricing-table { width: 100%; border-collapse: collapse; background: #111; border: 1px solid #1e1e1e; border-top: 3px solid #22d3ee; }
-        .pricing-table th, .pricing-table td { border: 1px solid #1e1e1e; padding: 12px 14px; text-align: center; font-size: 13px; color: #c7c3bc; }
-        .pricing-table td:first-child, .pricing-table th:first-child { text-align: left; color: #e5e1d8; font-weight: 400; width: 25%; padding-left: 18px; }
-        .pricing-table tbody tr:nth-child(even) { background: #0d0d0d; }
-        .pricing-table tbody tr:hover { background: #151515; }
-        .pricing-quote-btn { display: inline-block; width: 100%; padding: 10px 12px; background: #22d3ee; color: #0a0a0a; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-decoration: none; border: none; cursor: pointer; transition: background 0.2s, transform 0.15s; }
-        .pricing-quote-btn:hover { background: #67e8f9; transform: translateY(-1px); }
-        .static-pricing-mobile { display: none; }
-        .mobile-pkg-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 16px; }
-        .mobile-pkg-tab { flex: 1 0 auto; padding: 10px 14px; background: #111; border: 1px solid #1e1e1e; color: #9e9a93; font-size: 12px; font-family: inherit; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
-        .mobile-pkg-tab.active { background: #1a1a1a; color: #f0ece4; border-color: #22d3ee; }
+        .pricing-card { background: #111; border: 1px solid #1e1e1e; padding: 36px 32px; transition: border-color 0.2s, transform 0.2s; }
+        .pricing-card.featured { border: 2px solid #22d3ee; position: relative; }
+        .pricing-card:hover { transform: translateY(-4px); }
+        .feat-item::before { content: "✓"; color: #22d3ee; margin-right: 10px; font-size: 12px; }
         .faq-item { border-bottom: 1px solid #1a1a1a; }
         .faq-btn { width: 100%; text-align: left; background: none; border: none; cursor: pointer; padding: 22px 0; display: flex; justify-content: space-between; align-items: center; color: #f0ece4; font-size: 15px; font-family: inherit; font-weight: 400; }
         .faq-btn:hover { color: #22d3ee; }
@@ -264,8 +235,7 @@ export default function FreelancerHome() {
         .whatsapp-fab:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
         @media (max-width: 768px) {
           .process-grid { grid-template-columns: 1fr !important; }
-          .static-pricing-desktop { display: none !important; }
-          .static-pricing-mobile { display: block !important; }
+          .pricing-grid { grid-template-columns: 1fr !important; }
           .testimonials-grid { grid-template-columns: 1fr !important; }
           .whatsapp-fab { bottom: 20px; right: 20px; }
         }
@@ -465,175 +435,37 @@ export default function FreelancerHome() {
 
       {/* PRICING */}
       <section id="pricing" style={{ padding: "100px 40px", borderTop: "1px solid #1a1a1a" }}>
-        <div style={{ maxWidth: 1120, margin: "0 auto" }}>
-          <div style={{ marginBottom: 48, textAlign: "center" }}>
+        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
+          <div style={{ marginBottom: 64, textAlign: "center" }}>
             <p style={{ fontSize: 12, letterSpacing: "0.14em", color: "#9e9a93", textTransform: "uppercase", marginBottom: 16 }}>Transparent Pricing</p>
-            <h2 style={{ fontSize: "clamp(28px, 4vw, 46px)", fontWeight: 300, letterSpacing: "-0.02em", marginBottom: 18 }}>
-              Cost of <span style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", color: "#22d3ee" }}>Static Website</span> Design in India
+            <h2 style={{ fontSize: "clamp(28px, 4vw, 48px)", fontWeight: 300, letterSpacing: "-0.02em" }}>
+              No surprises, just <span style={{ fontFamily: "'Playfair Display', serif", fontStyle: "italic", color: "#22d3ee" }}>value</span>
             </h2>
-            <p style={{ fontSize: 15, color: "#9e9a93", maxWidth: 820, margin: "0 auto", lineHeight: 1.75 }}>
-              Explore our static website packages at Dreamland Freelance, expertly tailored for your business needs at an affordable price. Specializing in static website design and development services in India, we bring your online presence to life with fast, secure, and custom-crafted solutions delivering exceptional value without compromising quality.
-            </p>
           </div>
-
-          {/* Desktop Comparison Table */}
-          <div className="static-pricing-desktop">
-            <table className="pricing-table">
-              <thead style={{ position: "sticky", top: 64, zIndex: 20 }}>
-                <tr style={{ background: "#181818" }}>
-                  <th style={{ fontSize: 14, fontWeight: 600, color: "#f0ece4" }}>Packages</th>
-                  {STATIC_PACKAGES.map((pkg) => (
-                    <th key={pkg.key} style={{ fontSize: 14, fontWeight: 600, color: "#f0ece4", position: "relative" }}>
-                      {pkg.name}
-                      {pkg.popular && (
-                        <span style={{ display: "block", fontSize: 10, fontWeight: 500, letterSpacing: "0.08em", color: "#22d3ee", textTransform: "uppercase", marginTop: 3 }}>
-                          Most Popular
-                        </span>
-                      )}
-                    </th>
-                  ))}
-                </tr>
-                <tr style={{ background: "#141414" }}>
-                  <th style={{ fontSize: 14, fontWeight: 600, color: "#f0ece4" }}>Price</th>
-                  {STATIC_PACKAGES.map((pkg) => (
-                    <th key={pkg.key} style={{ padding: 0 }}>
-                      <a
-                        href="#contact"
-                        onClick={() => setSelectedPlan(pkg)}
-                        style={{
-                          display: "block",
-                          padding: "16px 10px",
-                          background: pkg.color,
-                          color: "#ffffff",
-                          fontSize: 18,
-                          fontWeight: 700,
-                          textDecoration: "none",
-                          letterSpacing: "-0.01em",
-                        }}
-                      >
-                        {pkg.price}
-                      </a>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                <tr style={{ background: "#161616" }}>
-                  <td colSpan={6} style={{ textAlign: "center", fontSize: 13, fontWeight: 500, color: "#22d3ee", letterSpacing: "0.08em", textTransform: "uppercase", padding: "11px 16px" }}>
-                    Get started easily
-                  </td>
-                </tr>
-                {STATIC_FEATURES.map((feat) => (
-                  <tr key={feat.label}>
-                    <td>{feat.label}</td>
-                    {feat.values.map((val, idx) => (
-                      <td key={STATIC_PACKAGES[idx].key}>{renderFeatureCell(val)}</td>
-                    ))}
-                  </tr>
-                ))}
-                <tr style={{ background: "#141414" }}>
-                  <td style={{ fontWeight: 500, color: "#9e9a93" }}>Ready to launch?</td>
-                  {STATIC_PACKAGES.map((pkg) => (
-                    <td key={pkg.key} style={{ padding: "14px 10px" }}>
-                      <a href="#contact" className="pricing-quote-btn" onClick={() => setSelectedPlan(pkg)}>
-                        Get Quote
-                      </a>
-                    </td>
-                  ))}
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          {/* Mobile Tabbed View */}
-          <div className="static-pricing-mobile">
-            <div className="mobile-pkg-tabs" role="tablist" aria-label="Static website packages">
-              {STATIC_PACKAGES.map((pkg, idx) => (
-                <button
-                  key={pkg.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={activePackageIdx === idx}
-                  className={`mobile-pkg-tab${activePackageIdx === idx ? " active" : ""}`}
-                  onClick={() => setActivePackageIdx(idx)}
-                >
-                  {pkg.name}
-                </button>
-              ))}
-            </div>
-            {(() => {
-              const activePkg = STATIC_PACKAGES[activePackageIdx];
-              return (
-                <div style={{ background: "#111", border: "1px solid #1e1e1e", borderTop: "3px solid #22d3ee" }}>
-                  <div style={{ padding: "18px 20px", background: activePkg.color, color: "#fff", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <div>
-                      <div style={{ fontSize: 16, fontWeight: 600 }}>{activePkg.name}</div>
-                      <div style={{ fontSize: 12, opacity: 0.9, marginTop: 2 }}>{activePkg.desc}</div>
-                    </div>
-                    <div style={{ fontSize: 22, fontWeight: 700 }}>{activePkg.price}</div>
+          <div className="pricing-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 20 }}>
+            {PRICING.map((p, i) => (
+              <div key={i} className={`pricing-card${p.highlight ? " featured" : ""}`}>
+                {p.highlight && (
+                  <div style={{ position: "absolute", top: -14, left: "50%", transform: "translateX(-50%)", background: "#22d3ee", color: "#0a0a0a", fontSize: 11, fontWeight: 500, padding: "4px 16px", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+                    Most Popular
                   </div>
-                  <div>
-                    {STATIC_FEATURES.map((feat, fi) => (
-                      <div
-                        key={feat.label}
-                        style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "center",
-                          gap: 12,
-                          padding: "11px 16px",
-                          borderBottom: "1px solid #1e1e1e",
-                          background: fi % 2 === 1 ? "#0d0d0d" : "#111",
-                          fontSize: 13,
-                        }}
-                      >
-                        <span style={{ color: "#e5e1d8" }}>{feat.label}</span>
-                        <span style={{ color: "#c7c3bc", textAlign: "right", flexShrink: 0 }}>
-                          {renderFeatureCell(feat.values[activePackageIdx])}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <div style={{ padding: 16 }}>
-                    <a
-                      href="#contact"
-                      className="pricing-quote-btn"
-                      style={{ textAlign: "center", padding: "13px 16px", fontSize: 13 }}
-                      onClick={() => setSelectedPlan(activePkg)}
-                    >
-                      Get Quote — {activePkg.name} ({activePkg.price})
-                    </a>
-                  </div>
+                )}
+                <p style={{ fontSize: 12, letterSpacing: "0.1em", color: "#555", textTransform: "uppercase", marginBottom: 12 }}>{p.name}</p>
+                <div style={{ marginBottom: 8 }}>
+                  <span style={{ fontSize: "clamp(28px, 4vw, 40px)", fontWeight: 300, color: "#f0ece4", letterSpacing: "-0.02em" }}>{p.price}</span>
+                  {p.period && <span style={{ fontSize: 13, color: "#555", marginLeft: 8 }}>{p.period}</span>}
                 </div>
-              );
-            })()}
-          </div>
-
-          {/* Terms & Conditions note */}
-          <div style={{ marginTop: 14, display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
-            <button
-              type="button"
-              onClick={() => setShowTerms(!showTerms)}
-              style={{
-                background: "none",
-                border: "none",
-                color: "#22d3ee",
-                fontSize: 12,
-                fontFamily: "inherit",
-                cursor: "pointer",
-                letterSpacing: "0.04em",
-                textDecoration: "underline",
-              }}
-            >
-              *Terms &amp; Conditions
-            </button>
-            {showTerms && (
-              <ul style={{ marginTop: 12, width: "100%", background: "#111", border: "1px solid #1e1e1e", padding: "16px 20px 16px 34px", fontSize: 12, color: "#9e9a93", lineHeight: 1.75 }}>
-                {STATIC_TERMS.map((term) => (
-                  <li key={term}>{term}</li>
-                ))}
-              </ul>
-            )}
+                <p style={{ fontSize: 13, color: "#6e6b65", marginBottom: 28, lineHeight: 1.6 }}>{p.desc}</p>
+                <div style={{ marginBottom: 32 }}>
+                  {p.features.map((f, fi) => (
+                    <div key={fi} className="feat-item" style={{ fontSize: 13, color: "#9e9a93", padding: "7px 0", borderBottom: "1px solid #1a1a1a", display: "flex", alignItems: "center" }}>{f}</div>
+                  ))}
+                </div>
+                <a href="#contact" className={p.highlight ? "btn-primary" : "btn-outline"} style={{ display: "block", textAlign: "center", fontSize: 13, padding: "13px 0" }}>
+                  {p.cta}
+                </a>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -709,16 +541,7 @@ export default function FreelancerHome() {
           <p style={{ fontSize: 15, color: "#6e6b65", lineHeight: 1.8, marginBottom: 48, maxWidth: 460, margin: "0 auto 48px" }}>
             I'm currently available for freelance work. Drop me a message and let's figure out what we can build together.
           </p>
-          {selectedPlan && (
-            <p style={{ fontSize: 13, color: "#22d3ee", marginBottom: 24, letterSpacing: "0.03em" }}>
-              Selected Package: <strong>{selectedPlan.name} Static Website</strong> ({selectedPlan.price})
-            </p>
-          )}
-          <a
-            href={selectedPlan ? `mailto:dreamlandfreelancers@gmail.com?subject=${encodeURIComponent(`Static Website Quote - ${selectedPlan.name} (${selectedPlan.price})`)}` : "mailto:dreamlandfreelancers@gmail.com"}
-            className="btn-primary"
-            style={{ fontSize: 15, padding: "16px 40px" }}
-          >
+          <a href="mailto:dreamlandfreelancers@gmail.com" className="btn-primary" style={{ fontSize: 15, padding: "16px 40px" }}>
             dreamlandfreelancers@gmail.com
           </a>
 
