@@ -76,6 +76,14 @@ const PROJECTS = [
     img: `${import.meta.env.BASE_URL}images/electron-group.jpg`,
     tags: ["PHP", "Apache", "MySQL"],
   },
+  {
+    title: "Endgame Studio — Chess Trainer",
+    category: "Chess · React.js · Stockfish AI",
+    desc: "Interactive chess endgame trainer with Stockfish.js AI opponent moves, legal move validation via chess.js, and a practice shuffle feature.",
+    url: "https://raaglibr.github.io/rag-chess-trainer/",
+    img: `${import.meta.env.BASE_URL}images/endgame-studio.png`,
+    tags: ["React.js", "chess.js", "stockfish.js"],
+  },
 ];
 
 const SOCIAL = [
