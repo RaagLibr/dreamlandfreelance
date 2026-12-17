@@ -53,12 +53,12 @@ const PROJECTS = [
     tags: ["Next.js", "PostgreSQL", "Chart.js"],
   },
   {
-    title: "Bloom Studio",
-    category: "Branding · CMS · SEO",
-    desc: "Portfolio site for a creative studio. Sanity CMS, 98 Lighthouse score, multilingual.",
-    url: "https://example.com",
-    img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
-    tags: ["Next.js", "Sanity", "SEO"],
+    title: "Mu$icO — Composer Portfolio",
+    category: "Music · Full-Stack · Portfolio",
+    desc: "Interactive composer and creative direction portfolio featuring responsive audio-inspired UI, smooth navigation, and full-stack integration.",
+    url: "https://raaglibr.github.io/triot_pvt_ltd_task_composerportfolio/",
+    img: `${import.meta.env.BASE_URL}images/composer-portfolio.jpg`,
+    tags: ["React.js", "JavaScript", "Node.js", "MySQL"],
   },
   {
     title: "PulseHealth App",
