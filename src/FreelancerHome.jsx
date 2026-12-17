@@ -68,6 +68,14 @@ const PROJECTS = [
     img: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=800&q=80",
     tags: ["React", "REST API", "AWS"],
   },
+  {
+    title: "Electron Group",
+    category: "Corporate · PHP · MySQL",
+    desc: "Business and product showcase website for a pigment printing brand, powered by PHP scripts, Apache server configuration, and a MySQL database.",
+    url: "https://raaglibr.github.io/dreamlandfreelance/",
+    img: `${import.meta.env.BASE_URL}images/electron-group.jpg`,
+    tags: ["PHP", "Apache", "MySQL"],
+  },
 ];
 
 const SOCIAL = [
